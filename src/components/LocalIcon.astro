@@ -1,0 +1,78 @@
+---
+import bluesky from "@/icons/bootstrap/bluesky.svg?raw";
+import facebook from "@/icons/bootstrap/facebook.svg?raw";
+import github from "@/icons/bootstrap/github.svg?raw";
+import instagram from "@/icons/bootstrap/instagram.svg?raw";
+import link45deg from "@/icons/bootstrap/link-45deg.svg?raw";
+import linkedin from "@/icons/bootstrap/linkedin.svg?raw";
+import personFill from "@/icons/bootstrap/person-fill.svg?raw";
+import rssFill from "@/icons/bootstrap/rss-fill.svg?raw";
+import tiktok from "@/icons/bootstrap/tiktok.svg?raw";
+import twitterX from "@/icons/bootstrap/twitter-x.svg?raw";
+import whatsapp from "@/icons/bootstrap/whatsapp.svg?raw";
+import youtube from "@/icons/bootstrap/youtube.svg?raw";
+import bash from "@/icons/simple-icons/bash.svg?raw";
+import bun from "@/icons/simple-icons/bun.svg?raw";
+import deno from "@/icons/simple-icons/deno.svg?raw";
+import docker from "@/icons/simple-icons/docker.svg?raw";
+import git from "@/icons/simple-icons/git.svg?raw";
+import go from "@/icons/simple-icons/go.svg?raw";
+import html from "@/icons/simple-icons/html.svg?raw";
+import javascript from "@/icons/simple-icons/javascript.svg?raw";
+import json from "@/icons/simple-icons/json.svg?raw";
+import markdown from "@/icons/simple-icons/markdown.svg?raw";
+import npm from "@/icons/simple-icons/npm.svg?raw";
+import pnpm from "@/icons/simple-icons/pnpm.svg?raw";
+import python from "@/icons/simple-icons/python.svg?raw";
+import rust from "@/icons/simple-icons/rust.svg?raw";
+import typescript from "@/icons/simple-icons/typescript.svg?raw";
+import yarn from "@/icons/simple-icons/yarn.svg?raw";
+
+const icons = {
+  bluesky,
+  facebook,
+  github,
+  instagram,
+  "link-45deg": link45deg,
+  url: link45deg,
+  linkedin,
+  "person-fill": personFill,
+  "rss-fill": rssFill,
+  tiktok,
+  "twitter-x": twitterX,
+  whatsapp,
+  youtube,
+  npm,
+  pnpm,
+  yarn,
+  bun,
+  deno,
+  javascript,
+  typescript,
+  python,
+  bash,
+  json,
+  markdown,
+  git,
+  docker,
+  go,
+  html,
+  rust,
+};
+
+export type LocalIconName = keyof typeof icons;
+
+interface Props {
+  name: LocalIconName;
+  className?: string;
+}
+
+const { name, className = "h-4 w-4" } = Astro.props;
+const icon = icons[name];
+---
+
+<span
+  class:list={["inline-grid place-items-center [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current", className]}
+  aria-hidden="true"
+  set:html={icon}
+/>

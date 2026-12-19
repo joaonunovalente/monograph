@@ -1,0 +1,266 @@
+<div class="code-group" data-code-group>
+  <div class="code-group-bar">
+    <div class="code-group-tabs" role="tablist"></div>
+  </div>
+  <div class="code-group-panels">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .code-group {
+    margin: 1.75rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .code-group-bar {
+    display: none;
+  }
+
+  .code-group.is-enhanced .code-group-bar {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--muted);
+    padding: 0.4rem 0.4rem 0;
+  }
+
+  .code-group-tabs {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+
+  .code-group :global(.code-group-copy-button) {
+    flex-shrink: 0;
+    align-self: center;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-radius: var(--radius-xs);
+    transition:
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .code-group :global(.code-group-copy-button:hover),
+  .code-group :global(.code-group-copy-button:focus-visible) {
+    border-color: var(--border-strong);
+    color: var(--foreground);
+  }
+
+  .code-group :global(.code-group-copy-status) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .code-group :global(.code-group-tab) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .code-group :global(.code-group-tab:hover) {
+    color: var(--foreground);
+  }
+
+  .code-group :global(.code-group-tab[aria-selected="true"]) {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Só na barra de tabs: o <template> com o mesmo atributo, dentro dos
+     painéis, tem de continuar display:none. */
+  .code-group-tabs :global([data-code-tab-icon]) {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .code-group-tabs :global([data-code-tab-icon] svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .code-group :global(.code-group-tab:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .code-group-panels :global(pre) {
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Sem JS os painéis empilham com o seu label; com JS o painel cola à tab —
+     o botão Copy vive na barra, por isso o código não reserva espaço extra. */
+  .code-group.is-enhanced :global([data-code-tab-panel]) {
+    padding: 0;
+  }
+
+  .code-group:not(.is-enhanced) :global([data-code-tab-panel]) {
+    border-top: 1px solid var(--border);
+    padding: 0.75rem;
+  }
+
+  .code-group:not(.is-enhanced) :global([data-code-tab-panel]:first-child) {
+    border-top: 0;
+  }
+
+  .code-group.is-enhanced :global(.code-group-fallback-label) {
+    display: none;
+  }
+</style>
+
+<script>
+  function activateTab(panels: HTMLElement[], tabs: HTMLButtonElement[], activeIndex: number) {
+    panels.forEach((panel, index) => {
+      panel.hidden = index !== activeIndex;
+    });
+    tabs.forEach((tab, index) => {
+      const active = index === activeIndex;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+  }
+
+  function setupCodeGroup(group: HTMLElement, groupId: string) {
+    const tabsWrap = group.querySelector<HTMLElement>(".code-group-tabs");
+    const panelsWrap = group.querySelector<HTMLElement>(":scope > .code-group-panels");
+    if (!tabsWrap || !panelsWrap) return;
+
+    /* Um único painel também é enhanced: a barra mostra uma tab (e o Copy).
+       Só grupos vazios ficam sem barra. */
+    const panels = Array.from(panelsWrap.querySelectorAll<HTMLElement>(":scope > [data-code-tab-panel]"));
+    if (panels.length === 0) return;
+
+    const tabs: HTMLButtonElement[] = panels.map((panel, index) => {
+      const label = panel.getAttribute("data-code-tab-label") || `Option ${index + 1}`;
+      const tabId = `${groupId}-tab-${index}`;
+      const panelId = `${groupId}-panel-${index}`;
+
+      panel.id = panelId;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tabId);
+
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = tabId;
+      tab.className = "code-group-tab";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panelId);
+
+      const iconTemplate = panel.querySelector<HTMLTemplateElement>("template[data-code-tab-icon]");
+      if (iconTemplate) {
+        const iconWrap = document.createElement("span");
+        iconWrap.setAttribute("data-code-tab-icon", "");
+        iconWrap.setAttribute("aria-hidden", "true");
+        iconWrap.appendChild(iconTemplate.content.cloneNode(true));
+        tab.appendChild(iconWrap);
+      }
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = label;
+      tab.appendChild(labelSpan);
+
+      tabsWrap.appendChild(tab);
+      return tab;
+    });
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        activateTab(panels, tabs, index);
+        tab.focus();
+      });
+    });
+
+    tabsWrap.addEventListener("keydown", (event) => {
+      const currentIndex = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (currentIndex === -1) return;
+
+      let nextIndex: number | null = null;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+
+      if (nextIndex === null) return;
+      event.preventDefault();
+      activateTab(panels, tabs, nextIndex);
+      tabs[nextIndex].focus();
+    });
+
+    activateTab(panels, tabs, 0);
+    group.classList.add("is-enhanced");
+
+    /* Copy fixo na barra (fora da zona de scroll das tabs): copia o painel
+       ativo. Sem position:sticky — é uma área flex própria, por isso nunca
+       sobrepõe tabs nem parte linha. */
+    const bar = group.querySelector<HTMLElement>(":scope > .code-group-bar");
+    if (bar) {
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "code-group-copy-button";
+      copyButton.textContent = "Copy";
+      const copyStatus = document.createElement("span");
+      copyStatus.className = "code-group-copy-status";
+      copyStatus.id = `${groupId}-copy-status`;
+      copyStatus.setAttribute("aria-live", "polite");
+      copyButton.setAttribute("aria-describedby", copyStatus.id);
+      bar.append(copyButton, copyStatus);
+
+      copyButton.addEventListener("click", async () => {
+        const active = panels.find((panel) => !panel.hidden) ?? panels[0];
+        const code = active.querySelector("code");
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(code?.textContent ?? active.textContent ?? "");
+          copyButton.textContent = "Copied";
+          copyStatus.textContent = "Code copied";
+        } catch {
+          copyButton.textContent = "Failed";
+          copyStatus.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          copyButton.textContent = "Copy";
+        }, 1800);
+      });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-code-group]").forEach((group, index) => {
+    setupCodeGroup(group, `code-group-${index}`);
+  });
+</script>

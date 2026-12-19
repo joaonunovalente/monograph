@@ -1,0 +1,460 @@
+---
+title: "Writing a post in Monograph"
+excerpt: "Every element a post can use — headings, callouts, tabbed code samples, syntax highlighting — with the source for each."
+category: "Basics"
+date: 2026-09-22
+author:
+  name: "João Nuno Valente"
+  role: "Author"
+cover:
+  src: "./cover.jpg"
+  alt: "Abstract purple and blue mesh gradient"
+  creditName: "Credits to MagicPattern via Unsplash"
+  creditUrl: "https://unsplash.com/photos/a-blurry-image-of-a-purple-and-blue-background-8h_tctpq4h0"
+featured: true
+draft: true
+---
+
+import { Image } from "astro:assets";
+import inlineDemo from "./cover.jpg";
+
+Plain Markdown is fine for prose, but tutorials usually need more: a warning that stands apart from the surrounding paragraph, 
+or install steps that differ by package manager. MDX lets a document mix JSX components into Markdown, so a tutorial can drop 
+a callout or a tabbed code sample straight into the prose without importing anything by hand.
+
+This article is itself an `.mdx` file, and every box below is real output, not a screenshot. Each example is followed by the 
+source you can copy into your own post.
+
+## Headings
+
+Do not use `# Heading 1` for a post — the post title already renders as `h1`. Use `##` for major sections, `###` for subsections 
+inside them, and `####` sparingly for fine-grained labels.
+
+```md
+## Heading 2 — major sections, also shows up in the table of contents
+
+### Heading 3 — subsections grouping related steps or options
+
+#### Heading 4 — sparingly, for a single option or edge case
+```
+
+## Text
+
+Monograph renders prose with a comfortable measure.
+
+Use **bold text** for emphasis, *italic text* for nuance, `inline code` for file names or commands, and ~~strikethrough~~ for something no longer true.
+
+Use `<kbd>` for keyboard shortcuts, like <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.
+
+An [internal link](/posts/) and an [external link](https://docs.astro.build).
+
+```md
+Monograph renders prose with a comfortable measure.
+
+Use **bold text** for emphasis, *italic text* for nuance, `inline code` for file names or commands, and ~~strikethrough~~ for something no longer true.
+
+Use `<kbd>` for keyboard shortcuts, like <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.
+
+An [internal link](/posts/) and an [external link](https://docs.astro.build).
+```
+
+## Lists
+
+Use unordered lists for related options with no strict order, and ordered lists when the sequence matters, like step-by-step instructions.
+
+- Unordered item one
+- Unordered item two
+  - Nested item
+- Unordered item three
+
+1. Ordered step one
+2. Ordered step two
+3. Ordered step three
+
+```md
+- Unordered item one
+- Unordered item two
+  - Nested item
+- Unordered item three
+
+1. Ordered step one
+2. Ordered step two
+3. Ordered step three
+```
+
+### Task list
+
+Use a task list for checklists where progress matters, like pre-publish steps.
+
+- [x] Write the draft
+- [x] Add the cover image
+- [ ] Proofread once more
+
+```md
+- [x] Write the draft
+- [x] Add the cover image
+- [ ] Proofread once more
+```
+
+## Quote
+
+Use a quote to pull in an outside voice, highlight a key takeaway, or set apart a passage worth re-reading slowly. Use `<Quote>` when the words need a name attached — it accepts Markdown in the body plus optional `author`, `source`, and `sourceUrl` props.
+
+### Plain quote
+
+Use plain `>` Markdown when no attribution is needed.
+
+> Good documentation explains one idea at a time and shows the exact source next to the result.
+>
+> Second paragraph inside the same quote.
+
+```md
+> Good documentation explains one idea at a time and shows the exact source next to the result.
+>
+> Second paragraph inside the same quote.
+```
+
+### Quote without attribution
+
+Same `<Quote>` styling, no `figcaption` when `author` and `source` are omitted.
+
+<Quote>
+  Good documentation explains one idea at a time and shows the exact source next to the result.
+</Quote>
+
+```md
+<Quote>
+  Good documentation explains one idea at a time and shows the exact source next to the result.
+</Quote>
+```
+
+### Quote with author
+
+Pass `author` to render the name under the quote.
+
+<Quote author="Ursula K. Le Guin">
+  It is good to have an end to journey toward; but it is the journey that matters, in the end.
+</Quote>
+
+```md
+<Quote author="Ursula K. Le Guin">
+  It is good to have an end to journey toward; but it is the journey that matters, in the end.
+</Quote>
+```
+
+### Quote with author and source
+
+Add `source` for the work, and `sourceUrl` to link it.
+
+<Quote author="Antoine de Saint-Exupéry" source="The Little Prince" sourceUrl="https://en.wikipedia.org/wiki/The_Little_Prince">
+  It is only with the heart that one can see rightly; what is essential is invisible to the eye.
+</Quote>
+
+```md
+<Quote author="Antoine de Saint-Exupéry" source="The Little Prince" sourceUrl="https://en.wikipedia.org/wiki/The_Little_Prince">
+  It is only with the heart that one can see rightly; what is essential is invisible to the eye.
+</Quote>
+```
+
+## Divider
+
+Use `---` on its own line to separate two thoughts when a new heading would be too much. 
+The line below is real output.
+
+---
+
+```md
+---
+```
+
+## Table
+
+Use a table for small, structured comparisons where rows and columns make the differences easier to scan than prose.
+
+| Syntax      | Result     |
+| ----------- | ---------- |
+| `**bold**`  | **bold**   |
+| `` `code` `` | `code`    |
+| `[link](/)` | [link](/)  |
+
+```md
+| Syntax      | Result     |
+| ----------- | ---------- |
+| `**bold**`  | **bold**   |
+| `` `code` `` | `code`    |
+| `[link](/)` | [link](/)  |
+```
+
+## Collapsible content
+
+Use a native `<details>` block to tuck away secondary detail — FAQs, spoilers, long asides. No JavaScript or component needed; leave a blank line after `<summary>` so the Markdown inside still renders.
+
+<details>
+<summary>When should I collapse content instead of adding a heading?</summary>
+
+When most readers can skip it. Keep the essential path in the open prose and hide the **optional depth** — setup trivia, edge cases, or long quotes.
+
+- One detail per block
+- Short summaries that read well closed
+
+</details>
+
+```md
+<details>
+<summary>When should I collapse content instead of adding a heading?</summary>
+
+When most readers can skip it. Keep the essential path in the open prose and hide the **optional depth** — setup trivia, edge cases, or long quotes.
+
+- One detail per block
+- Short summaries that read well closed
+
+</details>
+```
+
+## Footnotes
+
+Use footnotes for sources and asides that would clutter the paragraph. Define each note once with `[^label]:` — readers get a link down and back up automatically.
+
+Monograph keeps the reading column narrow[^measure], so notes live where they don't break the flow.[^credit]
+
+[^measure]: Around 45rem — wide enough to read, narrow enough to stay focused.
+[^credit]: Footnotes render through the default Markdown pipeline, no component needed.
+
+```md
+Monograph keeps the reading column narrow[^measure], so notes live where they don't break the flow.[^credit]
+
+[^measure]: Around 45rem — wide enough to read, narrow enough to stay focused.
+[^credit]: Footnotes render through the default Markdown pipeline, no component needed.
+```
+
+## Images
+
+Put local files next to `index.mdx` and reference them with `./name.jpg`. Remote URLs work as-is. Use Markdown for a simple image, and `<figure>` when you need a caption or credit line.
+
+### Markdown image
+
+![Abstract purple and blue mesh gradient](./cover.jpg)
+
+```md
+![Abstract purple and blue mesh gradient](./cover.jpg)
+```
+
+### Image with caption
+
+Use `<figure>` with the optimized `<Image>` component when you need a caption or credit line. Imports go at the top of the `.mdx` file, after the frontmatter.
+
+<figure>
+  <Image src={inlineDemo} alt="Abstract purple and blue mesh gradient" />
+  <figcaption>Credits to MagicPattern via Unsplash.</figcaption>
+</figure>
+
+```md
+import { Image } from "astro:assets";
+import inlineDemo from "./cover.jpg";
+
+<figure>
+  <Image src={inlineDemo} alt="Abstract purple and blue mesh gradient" />
+  <figcaption>Credits to MagicPattern via Unsplash.</figcaption>
+</figure>
+```
+
+## Callouts
+
+Use `<Callout>` to flag something the reader shouldn't skim past. The `type` prop picks the color and default label; `title` overrides the label if you need something more specific.
+
+### Note
+
+Default style for side information. Omit `type` or set it to `note`.
+
+<Callout type="note">
+  Callouts accept regular Markdown in their body, including `inline code`, **bold text**, and
+  [links](/).
+</Callout>
+
+```md
+<Callout type="note">
+  Callouts accept regular Markdown in their body, including `inline code`, **bold text**, and
+  [links](/).
+</Callout>
+```
+
+### Tip
+
+Use for helpful shortcuts or recommended approaches.
+
+<Callout type="tip">
+  Skip the `type` prop entirely for a plain note, or set it to `tip`, `warning`, or `danger`
+  depending on how loud the moment needs to be.
+</Callout>
+
+```md
+<Callout type="tip">
+  Skip the `type` prop entirely for a plain note, or set it to `tip`, `warning`, or `danger`
+  depending on how loud the moment needs to be.
+</Callout>
+```
+
+### Warning with custom title
+
+Pass `title` when the default label ("Note", "Tip", "Warning", "Important") doesn't fit what you're saying.
+
+<Callout type="warning" title="Before you continue">
+  `title` is optional. Pass it when the default label ("Note", "Tip", "Warning", "Important")
+  doesn't fit what you're saying.
+</Callout>
+
+```md
+<Callout type="warning" title="Before you continue">
+  `title` is optional. Pass it when the default label ("Note", "Tip", "Warning", "Important")
+  doesn't fit what you're saying.
+</Callout>
+```
+
+### Danger
+
+Reserve for actions that are hard to undo, like deleting content or shipping a breaking config change.
+
+<Callout type="danger">
+  Reserve this one for actions that are hard to undo, like deleting content or shipping a breaking
+  config change.
+</Callout>
+
+```md
+<Callout type="danger">
+  Reserve this one for actions that are hard to undo, like deleting content or shipping a breaking
+  config change.
+</Callout>
+```
+
+## Tabbed code samples
+
+Use `<CodeGroup>` with `<CodeGroupItem>` children to show the same step across a few variants, like package managers, 
+without repeating the surrounding prose three times. Pass `icon` with any `LocalIcon` name to show a brand logo in 
+the tab — the icon lives in an inert `<template>`, so panels stay text-only and the logo only ever renders inside 
+the tab itself. A group with a single `<CodeGroupItem>` still renders the tab bar with one tab (and the Copy button), 
+so you can add variants later without the surrounding layout shifting. 
+
+**Available icons**: `npm`, `pnpm`, `yarn`, `bun`, `deno`, `javascript`, `typescript`, `python`, `bash`, `json`, `markdown`, 
+`html`, `git`, `docker`, `go`, `rust`, `url`.
+
+<CodeGroup>
+<CodeGroupItem label="JavaScript" icon="javascript">
+
+```js
+export function greet(name) {
+  return `Hello, ${name}`;
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="TypeScript" icon="typescript">
+
+```ts
+export function greet(name: string): string {
+  return `Hello, ${name}`;
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Python" icon="python">
+
+```python
+def greet(name):
+    return f"Hello, {name}"
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Bash" icon="bash">
+
+```bash
+greet() {
+  echo "Hello, $1"
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Markdown" icon="markdown">
+
+```md
+## Greeting
+
+Hello, **world**! See [docs](/).
+```
+
+</CodeGroupItem>
+</CodeGroup>
+
+````md
+<CodeGroup>
+<CodeGroupItem label="JavaScript" icon="javascript">
+
+```js
+export function greet(name) {
+  return `Hello, ${name}`;
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="TypeScript" icon="typescript">
+
+```ts
+export function greet(name: string): string {
+  return `Hello, ${name}`;
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Python" icon="python">
+
+```python
+def greet(name):
+    return f"Hello, {name}"
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Bash" icon="bash">
+
+```bash
+greet() {
+  echo "Hello, $1"
+}
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Markdown" icon="markdown">
+
+```md
+## Greeting
+
+Hello, **world**! See [docs](/).
+```
+
+</CodeGroupItem>
+</CodeGroup>
+````
+
+The tabs are progressive enhancement: a small inline script builds the tab list and hides the inactive panels on load. Without JavaScript, every panel still renders in order with a visible label, so the content stays readable either way. The tab bar also carries a Copy button that always copies the active panel.
+
+## Syntax highlighting
+
+Ordinary fenced code blocks don't need a component at all. Markdown and MDX posts both render through Shiki with a dual light/dark theme, so a plain code block already follows whichever color mode the reader has picked:
+
+```ts
+export function greet(name: string) {
+  return `Hello, ${name}`;
+}
+```
+
+````md
+```ts
+export function greet(name: string) {
+  return `Hello, ${name}`;
+}
+```
+````
+
+## Building your own
+
+Neither component is exotic. A callout is an element with a variant class and a title; a tab group is a container of labelled panels plus a little script that shows one at a time. Neither needs a build step of its own.
+
+The detail worth copying is theming. Drive the colors from tokens instead of fixed values, so a callout picks up light and dark mode the same way the surrounding page does.

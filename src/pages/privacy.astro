@@ -1,0 +1,59 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+---
+
+<BaseLayout
+  title="Privacy"
+  description={`Privacy policy for ${siteConfig.name} — no ads, no cookies set by this site, privacy-first analytics only.`}
+>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="outer">
+    <div class="canvas">
+      <header class="pagehead">
+        <p class="eyebrow">Privacy</p>
+        <h1 class="pagehead-title">Privacy policy</h1>
+        <p class="pagehead-description">
+          No ads. No cookies set by this site. Privacy-first analytics only.
+        </p>
+        <p class="mt-4 text-sm text-muted-foreground">Last updated: December 18, 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>
+          {siteConfig.name} is a static personal blog. There are no accounts, no ads, and no
+          advertising trackers. This site does not build profiles about you and does not sell
+          personal data.
+        </p>
+
+        <h2>What is collected</h2>
+        <p>
+          When you visit a page, this site processes
+          technical connection data — such as your IP address, user agent, requested URL, and
+          timestamp — to deliver the page securely and reliably.
+        </p>
+        <p>
+          The search functionality runs entirely in your browser using a static index shipped with the site. Your
+          search query stays on your device and is not sent to any third-party search provider.
+        </p>
+
+        <h2>Contact</h2>
+        {
+          siteConfig.email ? (
+            <p>For privacy requests, use the <a href="/contact/">contact page</a> or email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> directly.</p>
+          ) : (
+            <p>Add a privacy contact address in <code>src/config/site.ts</code> before publishing.</p>
+          )
+        }
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

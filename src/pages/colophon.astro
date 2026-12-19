@@ -1,0 +1,78 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+---
+
+<BaseLayout
+  title="Colophon"
+  description={`Colophon for ${siteConfig.name} — how this site is built, set in type, and served.`}
+>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="outer">
+    <div class="canvas">
+      <header class="pagehead">
+        <p class="eyebrow">Colophon</p>
+        <h1 class="pagehead-title">How this site is made</h1>
+        <p class="pagehead-description">
+          The tools, type, and decisions behind {siteConfig.name}.
+        </p>
+      </header>
+
+      <div class="prose">
+        <h2>Platform</h2>
+        <p>
+          This site is a static blog generated with <a href="https://astro.build/">Astro</a>.
+          Posts are written in Markdown and MDX and loaded through Astro's content collections.
+          Code blocks are highlighted at build time with <a href="https://shiki.style/">Shiki</a>,
+          using GitHub Light and GitHub Dark themes to match the reading mode.
+        </p>
+
+        <h2>Design</h2>
+        <p>
+          {siteConfig.name} began as a customized version of <a href="https://github.com/xocothemes/monograph">Monograph</a>, an 
+          MIT-licensed Astro theme by <a href="https://xocothemes.com">Xoco Themes</a>.
+        </p>
+
+        <h2>Typography</h2>
+        <p>
+          Text is set in <a href="https://vercel.com/font">Geist</a> and <a href="https://vercel.com/font">Geist Mono</a> by 
+          Vercel, bundled with the site under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.
+        </p>
+
+        <h2>Icons and images</h2>
+        <p>
+          Interface icons come from <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> (MIT License) 
+          and brand marks from <a href="https://simpleicons.org/">Simple Icons</a> (CC0 1.0 Universal). Cover 
+          images are credited in each post.
+        </p>
+
+        <h2>Search</h2>
+        <p>
+          Search runs entirely in the browser against a static JSON index generated at build time.
+          Queries never leave the reader's device and are not sent to a third-party search
+          provider.
+        </p>
+
+        <h2>Hosting</h2>
+        <p>
+          The built site is served using Cloudflare Pages. There is no server-side
+          application, no database, and no advertising or tracking scripts.
+        </p>
+
+        <h2>Source</h2>
+        <p>
+          The source code lives on <a href="https://github.com/joaonunovalente/monograph">GitHub</a>.
+          Licenses and third-party notices are collected in the repository's
+          <code>NOTICE</code> file.
+        </p>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

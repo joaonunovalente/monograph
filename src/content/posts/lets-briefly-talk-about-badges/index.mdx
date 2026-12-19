@@ -1,0 +1,127 @@
+---
+title: "Let's briefly talk about badges"
+excerpt: "A few notes about the small labels that sit at the top of almost every README.md file"
+category: "Basics"
+date: 2026-10-12
+author:
+  name: "João Nuno Valente"
+  role: "Author"
+featured: true
+draft: false
+---
+
+<div style="display: flex; justify-content: center;">
+  <img src="https://forthebadge.com/api/badges/generate?panels=2&primaryLabel=•+BADGES+•&secondaryLabel=ARE+COOL&primaryBGColor=%23e08300&secondaryBGColor=%23e2b146&primaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryTextColor=%23FFFFFF&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase" alt="Badges are cool" />
+</div>
+
+---
+
+I have always seen badges in several GitHub repositories without fully understanding how and when they are used.
+These are a few notes on the topic. This post should not be understood as comprehensive guide on the subject.
+
+## What Are Badges
+
+**Badges** are small labels or images — usually near the top of a project’s `README.md` — that quickly show useful project information.
+They can update automatically as the project changes. Since they are free and easy to include in GitHub repositories, these labels have become widely popular in the programming world.
+
+For instance, this badge
+<img src="https://img.shields.io/website?url=https%3A%2F%2Fmonograph.joaonunovalente.com%2F&style=for-the-badge" alt="Monograph website status badge" style="display: inline-block; vertical-align: middle; margin: 0 0.25rem;" /> signals that this website — Monograph — is up and running.
+
+
+## Obtaining Badges
+
+The most common tool for creating badges is [Shields.io](https://shields.io/). It offers a wide range of badges, including support for custom generation.
+It uses [Simple Icons](https://simpleicons.org) for logos and is the standard option for obtaining badges.
+
+### Embed Formats
+
+Shields.io offers five **embed formats** for the same badge. Each one represents a different way to embed it.
+
+| Format           | Typical use                                      |
+|------------------|--------------------------------------------------|
+| URL              | Raw image URL for browsers or `<img>` tags       |
+| Markdown         | Blogs, GitHub READMEs, and documentation         |
+| reStructuredText | Python library documentation                     |
+| AsciiDoc         | Technical manuals and long-form documentation    |
+| HTML             | Web pages and structured web content             |
+
+
+The URL, Markdown, and HTML variants are the most frequently encountered. The same badge appears as follows in each format:
+
+![Static Badge](https://img.shields.io/badge/example-format-red?style=for-the-badge)
+
+<CodeGroup>
+<CodeGroupItem label="URL" icon="url">
+
+```text
+https://img.shields.io/badge/example-format-red?style=for-the-badge
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="Markdown" icon="markdown">
+
+```md
+![Static Badge](https://img.shields.io/badge/example-format-blue?style=for-the-badge)
+```
+
+</CodeGroupItem>
+<CodeGroupItem label="HTML" icon="html">
+
+```html
+<img alt="Static Badge" src="https://img.shields.io/badge/example-format-blue?style=for-the-badge">
+```
+
+</CodeGroupItem>
+</CodeGroup>
+
+### Static Badges
+
+The simplest type is the static badge. The three main fields are `SUBJECT`, `STATUS`, and `color`, with optional logo and color customization.
+
+![Generic badge](https://img.shields.io/badge/<SUBJECT>-<STATUS>-<COLOR>.svg)
+
+```python
+![Generic badge](https://img.shields.io/badge/<SUBJECT>-<STATUS>-<COLOR>.svg)
+```
+
+### Dynamic Badges
+
+Dynamic badges update automatically from an external source. Instead of hard-coded subject and status, Shields.io points at npm, GitHub, or a live website, and the badge reflects the current state.
+
+Three examples:
+
+**1. npm version** — queries the npm registry on every load and shows the latest published version:
+
+![npm version](https://img.shields.io/npm/v/astro?style=for-the-badge)
+
+```md
+![npm version](https://img.shields.io/npm/v/astro?style=for-the-badge)
+```
+
+**2. License** — reads the `license` field from the npm registry and reflects license changes on new publishes:
+
+![license](https://img.shields.io/npm/l/astro?style=for-the-badge)
+
+```md
+![license](https://img.shields.io/npm/l/astro?style=for-the-badge)
+```
+
+**3. Website status** — pings a public URL and reflects whether the site is up:
+
+![website status](https://img.shields.io/website?url=https%3A%2F%2Fastro.build%2F&style=for-the-badge)
+
+```md
+![website status](https://img.shields.io/website?url=https%3A%2F%2Fastro.build%2F&style=for-the-badge)
+```
+
+<Callout type="note">
+A small number of badges reflecting maintenance, build, or version status tend to be sufficient, 
+although there are dozens of different options to choose from.
+</Callout>
+
+## Outro
+
+Another tool to consider for creating badges is [For The Badge](https://forthebadge.com).
+It generates custom SVG badges with full control over the design. 
+
+
